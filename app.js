@@ -1,5 +1,5 @@
-document.querySelectorAll("button")[0].onclick = function () {
-  alert("Data purchase section is coming soon!");
+document.getElementById("buy-data-btn").onclick = function () {
+  document.getElementById("data-form").hidden = false;
 };
 
 document.querySelectorAll("button")[1].onclick = function () {
