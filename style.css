@@ -1,52 +1,151 @@
-.plans {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  background: #f1f1f1;
-  padding: 12px;
-  border-radius: 12px;
+* {
+  box-sizing: border-box;
 }
 
-.plan {
-  background: white;
-  color: #222;
-  border: 2px solid transparent;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #222222;
+}
+
+header {
+  background: #e92329;
+  color: white;
+  padding: 25px 20px;
+  border-radius: 0 0 20px 20px;
+}
+
+main {
+  padding: 18px;
+}
+
+.wallet {
+  background: #ed292e;
+  color: white;
+  padding: 25px;
+  border-radius: 25px;
+  margin: 15px 0 30px;
+}
+
+.wallet h1 {
+  font-size: 35px;
+}
+
+button {
+  border: none;
   border-radius: 10px;
-  padding: 18px 8px;
-  line-height: 2;
+  padding: 14px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.wallet button {
+  background: white;
+  color: #e92329;
+}
+
+.quick {
+  display: flex;
+  gap: 12px;
+}
+
+.quick button {
+  flex: 1;
+  background: #e92329;
+  color: white;
+}
+
+#data-form {
+  background: white;
+  padding: 15px 0;
+  margin-top: 25px;
+}
+
+#data-form h2 {
   text-align: center;
+  font-size: 22px;
 }
 
-.plan.selected {
-  border-color: #d71920;
-}
-
-.plan::first-line {
-  font-weight: bold;
+#data-form select,
+#data-form input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border: none;
+  background: #f4f4f4;
+  border-radius: 10px;
+  font-size: 16px;
 }
 
 .categories {
   display: flex;
   gap: 5px;
-  margin: 15px 0;
+  margin: 20px 0;
+  overflow-x: auto;
 }
 
 .categories button {
   flex: 1;
-  font-size: 12px;
-  padding: 10px 4px;
+  min-width: 85px;
+  background: #f3f3f3;
+  color: #555;
 }
 
-#data-form h2,
-#data-form h3 {
-  color: #222;
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  background: #f3f3f3;
+  padding: 12px;
+  border-radius: 20px;
 }
 
-#data-form p {
-  color: #666;
+.plan {
+  background: white;
+  color: #111;
+  min-height: 150px;
+  padding: 12px 5px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  font-weight: bold;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.plan.selected {
+  border-color: #e92329;
+}
+
+#selected-plan {
+  color: #e92329;
+  font-weight: bold;
 }
 
 #continue-data {
   width: 100%;
-  margin-top: 15px;
+  background: #e92329;
+  color: white;
+  padding: 18px;
+  border-radius: 35px;
+  margin-top: 20px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-around;
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.actions div {
+  text-align: center;
+}
+
+footer {
+  background: white;
+  padding: 20px 5px;
+  text-align: center;
+  border-top: 1px solid #eee;
 }
