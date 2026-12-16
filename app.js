@@ -40,3 +40,16 @@ document.getElementById("continue-data").onclick = () => {
 
   alert("Demo only. No payment or data purchase has occurred.");
 };
+document.querySelectorAll(".categories button").forEach(tab => {
+  tab.onclick = function () {
+    document.querySelectorAll(".categories button").forEach(item => {
+      item.style.background = "#f3f3f3";
+      item.style.color = "#555";
+    });
+
+    this.style.background = "#e92329";
+    this.style.color = "white";
+
+    alert(this.textContent + " category selected.");
+  };
+});
