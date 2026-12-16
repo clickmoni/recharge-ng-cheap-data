@@ -24,21 +24,28 @@ document.querySelectorAll(".plan").forEach(plan => {
       "Selected plan: ₦" + selectedPlan;
   };
 });
-
 document.getElementById("continue-data").onclick = () => {
   const phone = document.getElementById("phone").value;
+  const network = document.getElementById("network").value;
+  const plan = document.querySelector(".plan.selected");
 
   if (!/^\d{11}$/.test(phone)) {
     alert("Enter a valid 11-digit phone number.");
     return;
   }
 
-  if (!selectedPlan) {
+  if (!selectedPlan || !plan) {
     alert("Please select a data plan.");
     return;
   }
 
-  alert("Demo only. No payment or data purchase has occurred.");
+  alert(
+    "PURCHASE REVIEW\n\n" +
+    "Network: " + network + "\n" +
+    "Phone: " + phone + "\n" +
+    "Plan: " + plan.innerText +
+    "\n\nDemo only. No purchase has occurred."
+  );
 };
 document.querySelectorAll(".categories button").forEach(tab => {
   tab.onclick = function () {
