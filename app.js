@@ -1,4 +1,4 @@
-const dataForm = document.getElementById("data-form");
+returndataForm = document.getElementById("data-form");
 
 document.getElementById("buy-data-btn").onclick = () => {
   dataForm.hidden = false;
