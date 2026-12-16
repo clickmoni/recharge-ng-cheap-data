@@ -1,64 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Recharge NG</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+<section id="data-form" hidden>
+  <h2>Buy Airtime & Data</h2>
 
-<header>
-  <h2>Recharge NG</h2>
-  <p>Welcome to your recharge account</p>
-</header>
+  <h3>📶 Data Purchase</h3>
+  <select id="network">
+    <option>MTN</option>
+    <option>Airtel</option>
+    <option>Glo</option>
+    <option>9mobile</option>
+  </select>
 
-<main>
-  <section class="wallet">
-    <p>Available Balance</p>
-    <h1>₦0.00</h1>
-    <button>＋ Fund Wallet</button>
-  </section>
+  <input id="phone" type="tel" placeholder="090XXXXXXXX">
 
-  <h3>Quick Buy 🔥</h3>
-  <div class="quick">
-    <button id="buy-data-btn">📶 Buy Data</button>
-    <button id="buy-airtime-btn">📱 Buy Airtime</button>
+  <label>
+    <input type="checkbox" id="bypass">
+    Bypass network check
+  </label>
+
+  <div class="categories">
+    <button>Special Plan 🔥</button>
+    <button>Daily</button>
+    <button>Weekly</button>
+    <button>Monthly</button>
   </div>
 
-  <section id="data-form" hidden>
-    <h3>Data Purchase</h3>
-    <p>Select Network</p>
-    <select id="network">
-      <option>MTN</option>
-      <option>Airtel</option>
-      <option>Glo</option>
-      <option>9mobile</option>
-    </select>
-
-    <p>Select Data Plan</p>
-    <select id="data-plan">
-      <option>500MB</option>
-      <option>1GB</option>
-      <option>2GB</option>
-      <option>5GB</option>
-      <option>10GB</option>
-    </select>
-
-    <input id="phone" placeholder="Phone number">
-    <button id="continue-data">Continue</button>
-  </section>
-
-  <h3>Quick Actions</h3>
-  <div class="actions">
-    <div>💳<p>Wallet</p></div>
-    <div>📊<p>Transactions</p></div>
-    <div>👤<p>Profile</p></div>
+  <div class="plans">
+    <button class="plan" data-price="350">500MB 🔥<br>30 days<br>₦350<br>+ ₦10.5 Cashback</button>
+    <button class="plan" data-price="499">1GB 🔥<br>7 days<br>₦499<br>+ ₦14.97 Cashback</button>
+    <button class="plan" data-price="999">2GB 🔥<br>7 days<br>₦999<br>+ ₦29.97 Cashback</button>
+    <button class="plan" data-price="1499">3GB 🔥<br>7 days<br>₦1,499<br>+ ₦44.97 Cashback</button>
+    <button class="plan" data-price="2500">5GB 🔥<br>7 days<br>₦2,500<br>+ ₦75 Cashback</button>
+    <button class="plan" data-price="3200">7GB 🔥<br>7 days<br>₦3,200<br>+ ₦96 Cashback</button>
+    <button class="plan" data-price="4200">10GB 🔥<br>7 days<br>₦4,200<br>+ ₦126 Cashback</button>
   </div>
-</main>
 
-<footer>Home　　 Transactions　　 Profile</footer>
+  <h3>Success Delivery Rate</h3>
+  <p>The rate at which plans are successfully purchased.</p>
+  <p>100%</p>
 
-<script src="app.js"></script>
-</body>
-  </html>
+  <p id="selected-plan">No plan selected</p>
+  <button id="continue-data">Purchase</button>
+</section>
