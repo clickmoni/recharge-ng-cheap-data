@@ -104,16 +104,35 @@ const planLists = {
 };
 
 const plansBox = document.querySelector(".plans");
-function showPlans(category) {
-const network = document.getElementById("network").value;
+ function showPlans(category) {
+  const network = document.getElementById("network").value;
 
-if (network !== "MTN") {
-plansBox.innerHTML = "<p style="padding:15px; color:#777;"> ${network} demo catalogue is being prepared. Live plans and prices will be connected later. </p>";
-selectedPlan = null;
-document.getElementById("selected-plan").textContent =
-"No plan selected";
-return;
-}
+  if (network !== "MTN") {
+    plansBox.innerHTML = `
+      <p style="padding:15px; color:#777;">
+        ${network} demo catalogue is being prepared.
+        Live plans and prices will be connected later.
+      </p>
+    `;
+
+    selectedPlan = null;
+    document.getElementById("selected-plan").textContent =
+      "No plan selected";
+    return;
+  }
+
+  plansBox.innerHTML = planLists[category].map(plan => `
+    <button class="plan" data-price="${plan[2]}">
+      ${plan[0]}<br>${plan[1]}<br>
+      ₦${plan[2].toLocaleString()}<br>
+      + ₦${(plan[2] * 0.03).toFixed(2)} Cashback
+    </button>
+  `).join("");
+
+  selectedPlan = null;
+  document.getElementById("selected-plan").textContent =
+    "No plan selected";
+ }
 
 plansBox.innerHTML = planLists[category].map(plan => "<button class="plan" data-price="${plan[2]}"> ${plan[0]}<br>${plan[1]}<br> ₦${plan[2].toLocaleString()}<br> + ₦${(plan[2] * 0.03).toFixed(2)} Cashback </button>").join("");
 
