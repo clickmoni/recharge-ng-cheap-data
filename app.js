@@ -64,28 +64,73 @@ document.addEventListener("DOMContentLoaded", function () {
 ["75GB", "30 days", 18000]
 ]
 },
-
 "Airtel": {
-"Special Plan 🔥": [],
-"Daily": [],
-"Weekly": [],
-"Monthly": []
+  "Special Plan 🔥": [],
+  "Daily": [
+    ["75MB", "1 day", 75],
+    ["110MB", "1 day", 100],
+    ["500MB", "1 day", 350]
+  ],
+  "Weekly": [
+    ["500MB", "7 days", 500],
+    ["1GB", "7 days", 800],
+    ["4GB", "7 days", 1500],
+    ["10GB", "7 days", 3000]
+  ],
+  "Monthly": [
+    ["2GB", "30 days", 1500],
+    ["3GB", "30 days", 2000],
+    ["8GB", "30 days", 3000],
+    ["10GB", "30 days", 4000],
+    ["13GB", "30 days", 5000]
+  ]
 },
-
 "Glo": {
-"Special Plan 🔥": [],
-"Daily": [],
-"Weekly": [],
-"Monthly": []
+  "Special Plan 🔥": [],
+  "Daily": [
+    ["45MB", "1 day", 50],
+    ["125MB", "1 day", 100],
+    ["275MB", "2 days", 200]
+  ],
+  "Weekly": [
+    ["1.55GB", "7 days", 500],
+    ["1.1GB", "14 days", 750],
+    ["3.7GB", "7 days", 1000],
+    ["6GB", "7 days", 1500],
+    ["9GB", "7 days", 2000],
+    ["24.5GB", "7 days", 5000]
+  ],
+  "Monthly": [
+    ["2.6GB", "30 days", 1000],
+    ["5.2GB", "30 days", 1500],
+    ["6.25GB", "30 days", 2000],
+    ["7.25GB", "30 days", 2500],
+    ["15GB", "30 days", 3500],
+    ["30GB", "30 days", 5000],
+    ["45GB", "30 days", 7000]
+  ]
 },
-
 "9mobile": {
-"Special Plan 🔥": [],
-"Daily": [],
-"Weekly": [],
-"Monthly": []
-}
-};
+  "Special Plan 🔥": [],
+  "Daily": [
+    ["250MB", "1 day", 200]
+  ],
+  "Weekly": [
+    ["200MB", "7 days", 200],
+    ["750MB", "14 days", 500],
+    ["3.4GB", "7 days", 1500]
+  ],
+  "Monthly": [
+    ["2GB", "30 days", 1000],
+    ["2.3GB", "30 days", 1200],
+    ["3.2GB", "30 days", 1500],
+    ["4.5GB", "30 days", 2000],
+    ["5.2GB", "30 days", 2500],
+    ["6.2GB", "30 days", 3000],
+    ["8.4GB", "30 days", 4000],
+    ["11.4GB", "30 days", 5000]
+  ]
+},
 
 
   // DISPLAY PLANS
