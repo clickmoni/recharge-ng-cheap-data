@@ -22,80 +22,98 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // MTN SAMPLE PLANS
   const planLists = {
-    "Special Plan 🔥": [
-      ["500MB", "30 days", 350],
-      ["1GB", "7 days", 499],
-      ["2GB", "7 days", 999],
-      ["3GB", "7 days", 1499],
-      ["5GB", "7 days", 2500],
-      ["7GB", "7 days", 3200],
-      ["10GB", "7 days", 4200]
-    ],
+"MTN": {
+"Special Plan 🔥": [
+["500MB", "30 days", 350],
+["1GB", "7 days", 499],
+["2GB", "7 days", 999],
+["3GB", "7 days", 1499],
+["5GB", "7 days", 2500],
+["7GB", "7 days", 3200],
+["10GB", "7 days", 4200]
+],
+"Daily": [
+["110MB", "1 day", 100],
+["500MB", "1 day", 350],
+["1GB", "1 day", 500]
+],
+"Weekly": [
+["1GB", "7 days", 499],
+["2.5GB", "2 days", 900],
+["2GB", "7 days", 999],
+["3.2GB", "2 days", 1000],
+["4GB", "2 days", 1200],
+["3GB", "7 days", 1499],
+["5GB", "7 days", 2500],
+["7GB", "7 days", 3200],
+["11GB", "7 days", 3500],
+["10GB", "7 days", 4200],
+["20GB", "7 days", 5000]
+],
+"Monthly": [
+["500MB", "30 days", 350],
+["7GB", "30 days", 3500],
+["10GB", "30 days", 4500],
+["14.5GB", "30 days", 5000],
+["12.5GB", "30 days", 5500],
+["18GB", "14 days", 6000],
+["16.5GB", "30 days", 6500],
+["20GB", "30 days", 7500],
+["36GB", "30 days", 11000],
+["65GB", "30 days", 16000],
+["75GB", "30 days", 18000]
+]
+},
 
-    "Daily": [
-      ["110MB", "1 day", 100],
-      ["500MB", "1 day", 350],
-      ["1GB", "1 day", 500]
-    ],
+"Airtel": {
+"Special Plan 🔥": [],
+"Daily": [],
+"Weekly": [],
+"Monthly": []
+},
 
-    "Weekly": [
-      ["1GB", "7 days", 499],
-      ["2.5GB", "2 days", 900],
-      ["2GB", "7 days", 999],
-      ["3.2GB", "2 days", 1000],
-      ["4GB", "2 days", 1200],
-      ["3GB", "7 days", 1499],
-      ["5GB", "7 days", 2500],
-      ["7GB", "7 days", 3200],
-      ["11GB", "7 days", 3500],
-      ["10GB", "7 days", 4200],
-      ["20GB", "7 days", 5000]
-    ],
+"Glo": {
+"Special Plan 🔥": [],
+"Daily": [],
+"Weekly": [],
+"Monthly": []
+},
 
-    "Monthly": [
-      ["500MB", "30 days", 350],
-      ["7GB", "30 days", 3500],
-      ["10GB", "30 days", 4500],
-      ["14.5GB", "30 days", 5000],
-      ["12.5GB", "30 days", 5500],
-      ["18GB", "14 days", 6000],
-      ["16.5GB", "30 days", 6500],
-      ["20GB", "30 days", 7500],
-      ["36GB", "30 days", 11000],
-      ["65GB", "30 days", 16000],
-      ["75GB", "30 days", 18000]
-    ]
-  };
+"9mobile": {
+"Special Plan 🔥": [],
+"Daily": [],
+"Weekly": [],
+"Monthly": []
+}
+};
+
 
   // DISPLAY PLANS
   function showPlans(category) {
-    currentCategory = category;
-    selectedPlan = null;
+  currentCategory = category;
+  selectedPlan = null;
+  selectedDisplay.textContent = "No plan selected";
 
-    selectedDisplay.textContent = "No plan selected";
+  const network = networkSelect.value;
+  const plans = planLists[network][category];
 
-    const network = networkSelect.value;
-
-    if (network !== "MTN") {
-      plansBox.innerHTML = `
-        <p style="padding:15px; color:#777;">
-          ${network} demo catalogue is being prepared.
-          Live plans will be connected later.
-        </p>
-      `;
-      return;
-    }
-
-    plansBox.innerHTML = planLists[category].map(plan => `
-      <button class="plan" data-price="${plan[2]}">
-        ${plan[0]}<br>
-        ${plan[1]}<br>
-        ₦${plan[2].toLocaleString()}<br>
-        + ₦${(plan[2] * 0.03).toFixed(2)} Cashback
-      </button>
-    `).join("");
+  if (!plans || plans.length === 0) {
+    plansBox.innerHTML = `
+      <p style="padding:15px; color:#777;">
+        ${network} plans are not available yet.
+      </p>
+    `;
+    return;
   }
 
+  plansBox.innerHTML = plans.map(plan => `
+    <button class="plan" data-price="${plan[2]}">
+      ${plan[0]}<br>
+      ${plan[1]}<br>
+      ₦${plan[2].toLocaleString()}
+    </button>
+  `).join("");
+  }
   // CATEGORY BUTTONS
   document.querySelectorAll(".categories button").forEach(tab => {
     tab.onclick = function () {
