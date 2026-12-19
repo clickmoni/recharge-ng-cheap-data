@@ -227,3 +227,36 @@ footer {
   margin-top: -8px;
   margin-bottom: 12px;
 }
+/* PROFESSIONAL DATA PLAN CARDS */
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.plan {
+  min-height: 125px;
+  padding: 16px 10px;
+  border: 1px solid #eeeeee;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.8;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+  transition: 0.2s ease;
+}
+
+.plan.selected {
+  border: 2px solid #e92329;
+  background: #fff4f4;
+  box-shadow: 0 4px 12px rgba(233,35,41,0.12);
+}
+
+.plan:active {
+  transform: scale(0.97);
+}
