@@ -211,8 +211,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "9mobile": [
       "0809", "0817", "0818", "0908", "0909"
     ]
-  };
-phoneInput.addEventListener("input", function () {
+  };phoneInput.addEventListener("input", function () {
   const phone = this.value.replace(/\D/g, "").substring(0, 11);
 
   if (this.value !== phone) {
@@ -220,8 +219,12 @@ phoneInput.addEventListener("input", function () {
   }
 
   const prefix = phone.substring(0, 4);
+  const message = document.getElementById("network-message");
 
-  if (phone.length < 4) return;
+  if (phone.length < 4) {
+    message.textContent = "";
+    return;
+  }
 
   let detectedNetwork = null;
 
@@ -234,7 +237,11 @@ phoneInput.addEventListener("input", function () {
 
   if (detectedNetwork) {
     networkSelect.value = detectedNetwork;
+    message.textContent =
+      detectedNetwork + " suggested from number prefix. Please confirm.";
     showPlans(currentCategory);
+  } else {
+    message.textContent = "Network not recognised. Please select manually.";
   }
 });
 
