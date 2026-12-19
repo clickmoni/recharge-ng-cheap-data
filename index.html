@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Recharge NG</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recharge NG_cheap data</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header>
@@ -14,75 +15,145 @@
 </header>
 
 <main>
+
   <section class="wallet">
     <p>Available Balance</p>
     <h1>₦0.00</h1>
-    <button>＋ Fund Wallet</button>
+    <button type="button" id="fund-wallet">＋ Fund Wallet</button>
+    <small>Demo wallet — funding is not enabled yet.</small>
   </section>
 
   <h3>Quick Buy 🔥</h3>
+
   <div class="quick">
-    <button id="buy-data-btn">📶 Buy Data</button>
-    <button id="buy-airtime-btn">📱 Buy Airtime</button>
+    <button type="button" id="buy-data-btn">📶 Buy Data</button>
+    <button type="button" id="buy-airtime-btn">📱 Buy Airtime</button>
   </div>
 
-  <section id="data-form" hidden>
+  <section id="purchase-section" hidden>
+
     <h2>Buy Airtime & Data</h2>
-    <h3>📶 Data Purchase</h3>
 
-    <select id="network">
-      <option value="MTN">MTN</option>
-<option value="Airtel">Airtel</option>
-<option value="Glo">Glo</option>
-<option value="9mobile">9mobile</option>
-      
-      
-      
-    </select>
+    <div class="service-tabs">
+      <button type="button" id="data-tab" class="active">
+        📶 Data
+      </button>
 
-    <input id="phone" type="tel" placeholder="090XXXXXXXX">
-<p id="network-message" style="font-size:13px;color:green;"></p>
-
-    <label>
-      <input type="checkbox" id="bypass">
-      Bypass network check
-    </label>
-
-    <div class="categories">
-      <button>Special Plan 🔥</button>
-      <button>Daily</button>
-      <button>Weekly</button>
-      <button>Monthly</button>
+      <button type="button" id="airtime-tab">
+        📱 Airtime
+      </button>
     </div>
 
-    <div class="plans">
-      <button class="plan" data-price="350">500MB 🔥<br>30 days<br>₦350<br>+ ₦10.5 Cashback</button>
-      <button class="plan" data-price="499">1GB 🔥<br>7 days<br>₦499<br>+ ₦14.97 Cashback</button>
-      <button class="plan" data-price="999">2GB 🔥<br>7 days<br>₦999<br>+ ₦29.97 Cashback</button>
-      <button class="plan" data-price="1499">3GB 🔥<br>7 days<br>₦1,499<br>+ ₦44.97 Cashback</button>
-      <button class="plan" data-price="2500">5GB 🔥<br>7 days<br>₦2,500<br>+ ₦75 Cashback</button>
-      <button class="plan" data-price="3200">7GB 🔥<br>7 days<br>₦3,200<br>+ ₦96 Cashback</button>
-      <button class="plan" data-price="4200">10GB 🔥<br>7 days<br>₦4,200<br>+ ₦126 Cashback</button>
+    <div class="form-group">
+      <label for="network">Select Network</label>
+
+      <select id="network">
+        <option value="MTN">🟡 MTN</option>
+        <option value="Airtel">🔴 Airtel</option>
+        <option value="Glo">🟢 Glo</option>
+        <option value="9mobile">🟢 9mobile</option>
+      </select>
+
+      <label for="phone">Phone Number</label>
+
+      <input
+        id="phone"
+        type="tel"
+        inputmode="numeric"
+        maxlength="11"
+        placeholder="080XXXXXXXX"
+      >
+
+      <p id="network-message"></p>
     </div>
 
-    <h3>Success Delivery Rate</h3>
-    <p>The rate at which plans are successfully purchased.</p>
-    <p>100%</p>
+    <!-- DATA PURCHASE -->
 
-    <p id="selected-plan">No plan selected</p>
-    <button id="continue-data">Purchase</button>
+    <div id="data-panel">
+
+      <h3>📶 Choose Data Plan</h3>
+
+      <div class="categories">
+        <button type="button" class="active">Special Plan 🔥</button>
+        <button type="button">Daily</button>
+        <button type="button">Weekly</button>
+        <button type="button">Monthly</button>
+      </div>
+
+      <div class="plans"></div>
+
+      <div class="cashback-box">
+        <strong>Cashback information</strong>
+        <p>Any cashback displayed is an illustrative demo estimate. No reward is credited.</p>
+      </div>
+
+      <p id="selected-plan">No plan selected</p>
+
+      <button type="button" id="continue-data" class="purchase-button">
+        Review Data Purchase
+      </button>
+
+    </div>
+
+    <!-- AIRTIME PURCHASE -->
+
+    <div id="airtime-panel" hidden>
+
+      <h3>📱 Choose Airtime Amount</h3>
+
+      <div class="airtime-amounts">
+
+        <button type="button" class="airtime-option" data-amount="100">₦100</button>
+        <button type="button" class="airtime-option" data-amount="200">₦200</button>
+        <button type="button" class="airtime-option" data-amount="500">₦500</button>
+        <button type="button" class="airtime-option" data-amount="1000">₦1,000</button>
+        <button type="button" class="airtime-option" data-amount="2000">₦2,000</button>
+        <button type="button" class="airtime-option" data-amount="5000">₦5,000</button>
+
+      </div>
+
+      <label for="custom-airtime">Or enter another amount</label>
+
+      <input
+        type="number"
+        id="custom-airtime"
+        min="50"
+        max="50000"
+        placeholder="Enter amount in naira"
+      >
+
+      <p id="selected-airtime">No airtime amount selected</p>
+
+      <button type="button" id="continue-airtime" class="purchase-button">
+        Review Airtime Purchase
+      </button>
+
+    </div>
+
+    <div id="purchase-message" aria-live="polite"></div>
+
+    <p class="demo-notice">
+      Demo version: purchases are not processed. No money will be deducted
+      and no data or airtime will be delivered.
+    </p>
+
   </section>
 
   <h3>Quick Actions</h3>
+
   <div class="actions">
     <div>💳<p>Wallet</p></div>
     <div>📊<p>Transactions</p></div>
     <div>👤<p>Profile</p></div>
   </div>
+
 </main>
 
-<footer>Home　　 Transactions　　 Profile</footer>
+<footer>
+  Home　　 Transactions　　 Profile
+</footer>
 
 <script src="app.js"></script>
+
 </body>
-  </html>
+</html>
