@@ -212,18 +212,31 @@ document.addEventListener("DOMContentLoaded", function () {
       "0809", "0817", "0818", "0908", "0909"
     ]
   };
+phoneInput.addEventListener("input", function () {
+  const phone = this.value.replace(/\D/g, "").substring(0, 11);
 
-  phoneInput.addEventListener("input", function () {
-    const prefix = this.value.substring(0, 4);
+  if (this.value !== phone) {
+    this.value = phone;
+  }
 
-    for (const network in networkPrefixes) {
-      if (networkPrefixes[network].includes(prefix)) {
-        networkSelect.value = network;
-        showPlans(currentCategory);
-        return;
-      }
+  const prefix = phone.substring(0, 4);
+
+  if (phone.length < 4) return;
+
+  let detectedNetwork = null;
+
+  for (const network in networkPrefixes) {
+    if (networkPrefixes[network].includes(prefix)) {
+      detectedNetwork = network;
+      break;
     }
-  });
+  }
+
+  if (detectedNetwork) {
+    networkSelect.value = detectedNetwork;
+    showPlans(currentCategory);
+  }
+});
 
   // NETWORK CHANGE
   networkSelect.addEventListener("change", function () {
